@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GlowVitality Serum - Radiant Skin Transformation</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      :root {
+        --primary: #ff6b8b;
+        --secondary: #6a5af9;
+        --accent: #4cd964;
+        --dark: #333;
+        --light: #f8f9fa;
+        --text: #444;
+        --shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      body {
+        background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+        color: var(--text);
+        overflow-x: hidden;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Header Styles */
+      header {
+        background: rgba(255, 255, 255, 0.9);
+        box-shadow: var(--shadow);
+        position: fixed;
+        width: 100%;
+        z-index: 1000;
+        backdrop-filter: blur(10px);
+      }
+
+      .header-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 0;
+      }
+
+      .logo {
+        font-size: 28px;
+        font-weight: 800;
+        background: linear-gradient(45deg, var(--primary), var(--secondary));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      nav ul {
+        display: flex;
+        list-style: none;
+      }
+
+      nav ul li {
+        margin-left: 30px;
+      }
+
+      nav ul li a {
+        text-decoration: none;
+        color: var(--dark);
+        font-weight: 600;
+        transition: color 0.3s;
+      }
+
+      nav ul li a:hover {
+        color: var(--primary);
+      }
+
+      .cta-button {
+        background: linear-gradient(45deg, var(--primary), var(--secondary));
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 50px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: transform 0.3s, box-shadow 0.3s;
+        box-shadow: 0 5px 15px rgba(255, 107, 139, 0.4);
+      }
+
+      .cta-button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(255, 107, 139, 0.6);
+      }
+
+      /* Hero Section */
+      .hero {
+        padding: 150px 0 100px;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 107, 139, 0.1) 0%,
+          rgba(106, 90, 249, 0.1) 100%
+        );
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero-content {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .hero-text {
+        flex: 1;
+        padding-right: 40px;
+      }
+
+      .hero-image {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .hero h1 {
+        font-size: 48px;
+        margin-bottom: 20px;
+        line-height: 1.2;
+        background: linear-gradient(45deg, var(--primary), var(--secondary));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .hero p {
+        font-size: 20px;
+        margin-bottom: 30px;
+        color: var(--text);
+      }
+
+      .product-badge {
+        display: inline-block;
+        background: var(--accent);
+        color: white;
+        padding: 8px 15px;
+        border-radius: 30px;
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 20px;
+      }
+
+      /* Image Styles */
+      .section-image {
+        width: 100%;
+        border-radius: 15px;
+        box-shadow: var(--shadow);
+        transition: transform 0.5s ease;
+        object-fit: cover;
+      }
+
+      .section-image:hover {
+        transform: scale(1.03);
+      }
+
+      /* 3D Card Styles */
+      .card-3d {
+        perspective: 1000px;
+        margin: 30px 0;
+      }
+
+      .card-inner {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        text-align: center;
+        transition: transform 0.6s;
+        transform-style: preserve-3d;
+        box-shadow: var(--shadow);
+        border-radius: 20px;
+        background: white;
+        overflow: hidden;
+      }
+
+      .card-3d:hover .card-inner {
+        transform: rotateY(10deg) rotateX(5deg);
+      }
+
+      .card-front,
+      .card-back {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        border-radius: 20px;
+      }
+
+      .card-back {
+        transform: rotateY(180deg);
+        background: linear-gradient(45deg, var(--primary), var(--secondary));
+        color: white;
+        padding: 20px;
+      }
+
+      /* Section Styles */
+      section {
+        padding: 80px 0;
+      }
+
+      .section-title {
+        text-align: center;
+        margin-bottom: 50px;
+        font-size: 36px;
+        position: relative;
+      }
+
+      .section-title:after {
+        content: "";
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+        height: 4px;
+        background: linear-gradient(45deg, var(--primary), var(--secondary));
+        border-radius: 2px;
+      }
+
+      /* Problem Section */
+      .problem-section {
+        background: white;
+      }
+
+      .problems-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+      }
+
+      .problem-card {
+        background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+        border-radius: 15px;
+        padding: 30px;
+        color: white;
+        transition: transform 0.3s;
+        text-align: center;
+      }
+
+      .problem-card:hover {
+        transform: translateY(-10px);
+      }
+
+      .problem-card i {
+        font-size: 40px;
+        margin-bottom: 20px;
+      }
+
+      /* Benefits Section */
+      .benefits-section {
+        background: linear-gradient(
+          135deg,
+          rgba(106, 90, 249, 0.05) 0%,
+          rgba(255, 107, 139, 0.05) 100%
+        );
+      }
+
+      .benefits-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+      }
+
+      .benefit-card {
+        background: white;
+        border-radius: 15px;
+        padding: 30px;
+        box-shadow: var(--shadow);
+        transition: transform 0.3s;
+        text-align: center;
+      }
+
+      .benefit-card:hover {
+        transform: translateY(-10px);
+      }
+
+      .benefit-icon {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        background: linear-gradient(45deg, var(--primary), var(--secondary));
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 0 auto 20px;
+        color: white;
+        font-size: 30px;
+      }
+
+      /* Ingredients Section */
+      .ingredients-section {
+        background: white;
+      }
+
+      .ingredients-container {
+        display: flex;
+        align-items: center;
+        gap: 50px;
+      }
+
+      .ingredients-image {
+        flex: 1;
+      }
+
+      .ingredients-list {
+        flex: 1;
+      }
+
+      .ingredient-item {
+        margin-bottom: 25px;
+        padding-left: 30px;
+        position: relative;
+      }
+
+      .ingredient-item:before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 8px;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: linear-gradient(45deg, var(--primary), var(--secondary));
+      }
+
+      /* Testimonials Section */
+      .testimonials-section {
+        background: linear-gradient(
+          135deg,
+          rgba(255, 107, 139, 0.05) 0%,
+          rgba(106, 90, 249, 0.05) 100%
+        );
+      }
+
+      .testimonials-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+      }
+
+      .testimonial-card {
+        background: white;
+        border-radius: 15px;
+        padding: 30px;
+        box-shadow: var(--shadow);
+        transition: transform 0.3s;
+        text-align: center;
+      }
+
+      .testimonial-card:hover {
+        transform: translateY(-10px);
+      }
+
+      .testimonial-avatar {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        background: linear-gradient(45deg, var(--primary), var(--secondary));
+        margin: 0 auto 15px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: white;
+        font-size: 30px;
+      }
+
+      .stars {
+        color: #ffc107;
+        margin: 10px 0;
+      }
+
+      /* Canva Embed Section */
+      .canva-embed-container {
+        position: relative;
+        width: 100%;
+        height: 0;
+        padding-top: 56.25%;
+        padding-bottom: 0;
+        box-shadow: 0 2px 8px 0 rgba(63, 69, 81, 0.16);
+        margin-top: 1.6em;
+        margin-bottom: 0.9em;
+        overflow: hidden;
+        border-radius: 8px;
+        will-change: transform;
+      }
+
+      .canva-embed-container iframe {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        border: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .canva-link {
+        display: block;
+        text-align: center;
+        margin-top: 10px;
+        color: var(--primary);
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      .canva-link:hover {
+        text-decoration: underline;
+      }
+
+      /* Gallery Section */
+      .gallery-section {
+        background: white;
+      }
+
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+      }
+
+      .gallery-item {
+        height: 250px;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        transition: transform 0.3s;
+      }
+
+      .gallery-item:hover {
+        transform: scale(1.05);
+      }
+
+      .gallery-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      /* Offer Section */
+      .offer-section {
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: white;
+        text-align: center;
+        padding: 100px 0;
+      }
+
+      .price {
+        font-size: 48px;
+        font-weight: 800;
+        margin: 20px 0;
+      }
+
+      .original-price {
+        text-decoration: line-through;
+        opacity: 0.7;
+        font-size: 24px;
+      }
+
+      .discount-badge {
+        background: var(--accent);
+        color: white;
+        padding: 10px 20px;
+        border-radius: 30px;
+        font-weight: 600;
+        display: inline-block;
+        margin: 20px 0;
+      }
+
+      .countdown {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin: 30px 0;
+      }
+
+      .countdown-item {
+        background: rgba(255, 255, 255, 0.2);
+        padding: 15px;
+        border-radius: 10px;
+        min-width: 80px;
+      }
+
+      .countdown-number {
+        font-size: 32px;
+        font-weight: 700;
+      }
+
+      .countdown-label {
+        font-size: 14px;
+        opacity: 0.8;
+      }
+
+      /* Guarantee Section */
+      .guarantee-section {
+        background: white;
+        text-align: center;
+        padding: 60px 0;
+      }
+
+      .guarantee-card {
+        background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
+        border-radius: 15px;
+        padding: 40px;
+        max-width: 800px;
+        margin: 0 auto;
+        color: white;
+      }
+
+      /* Footer */
+      footer {
+        background: var(--dark);
+        color: white;
+        padding: 60px 0 30px;
+      }
+
+      .footer-content {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 40px;
+        margin-bottom: 40px;
+      }
+
+      .footer-column h3 {
+        margin-bottom: 20px;
+        font-size: 20px;
+      }
+
+      .footer-column ul {
+        list-style: none;
+      }
+
+      .footer-column ul li {
+        margin-bottom: 10px;
+      }
+
+      .footer-column ul li a {
+        color: #ccc;
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+
+      .footer-column ul li a:hover {
+        color: white;
+      }
+
+      .copyright {
+        text-align: center;
+        padding-top: 30px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        color: #ccc;
+        font-size: 14px;
+      }
+
+      /* Responsive Styles */
+      @media (max-width: 768px) {
+        .hero-content,
+        .ingredients-container {
+          flex-direction: column;
+        }
+
+        .hero-text {
+          padding-right: 0;
+          margin-bottom: 40px;
+          text-align: center;
+        }
+
+        .hero h1 {
+          font-size: 36px;
+        }
+
+        nav ul {
+          display: none;
+        }
+
+        .ingredients-image {
+          margin-bottom: 30px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <div class="container header-container">
+        <div class="logo">GlowVitality</div>
+        <nav>
+          <ul>
+            <li><a href="#benefits">Benefits</a></li>
+            <li><a href="#ingredients">Ingredients</a></li>
+            <li><a href="#testimonials">Results</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+          </ul>
+        </nav>
+        <button class="cta-button">Order Now</button>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-content">
+        <div class="hero-text">
+          <span class="product-badge">NEW FORMULA</span>
+          <h1>GlowVitality Serum: Your Secret to Radiant, Youthful Skin!</h1>
+          <p>
+            Discover the revolutionary serum that transforms your skin in just
+            14 days. Clinical results show 97% improvement in skin elasticity
+            and radiance.
+          </p>
+          <button class="cta-button">GET YOUR GLOW NOW</button>
+        </div>
+        <div class="hero-image">
+          <div class="card-3d" style="width: 300px; height: 400px">
+            <div class="card-inner">
+              <div class="card-front">
+                <img
+                  src="glow1.webp"
+                  alt="GlowVitality Serum"
+                  class="section-image"
+                  style="height: 100%"
+                />
+              </div>
+              <div class="card-back">
+                <h3>Special Offer!</h3>
+                <p>Limited Time Discount</p>
+                <p style="font-size: 24px; margin-top: 20px">
+                  $49<span style="font-size: 16px">$99</span>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="problem-section">
+      <div class="container">
+        <h2 class="section-title">Tired of Skin Problems?</h2>
+        <div class="problems-grid">
+          <div class="problem-card">
+            <i class="fas fa-tired"></i>
+            <h3>Dull, Tired-Looking Skin</h3>
+            <p>Lack of radiance making you look older than you are?</p>
+          </div>
+          <div
+            class="problem-card"
+            style="
+              background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
+            "
+          >
+            <i class="fas fa-wrinkles"></i>
+            <h3>Fine Lines & Wrinkles</h3>
+            <p>Early signs of aging appearing despite your efforts?</p>
+          </div>
+          <div
+            class="problem-card"
+            style="
+              background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            "
+          >
+            <i class="fas fa-cloud-sun"></i>
+            <h3>Uneven Skin Tone</h3>
+            <p>Dark spots and discoloration affecting your confidence?</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits-section" id="benefits">
+      <div class="container">
+        <h2 class="section-title">Transform Your Skin with GlowVitality</h2>
+        <div class="benefits-grid">
+          <div class="benefit-card">
+            <div class="benefit-icon">
+              <i class="fas fa-spa"></i>
+            </div>
+            <h3>Deep Hydration</h3>
+            <p>
+              Our advanced formula penetrates 10 layers deep to provide lasting
+              moisture.
+            </p>
+          </div>
+          <div class="benefit-card">
+            <div class="benefit-icon">
+              <i class="fas fa-leaf"></i>
+            </div>
+            <h3>Natural Ingredients</h3>
+            <p>
+              97% naturally derived ingredients with clinically proven results.
+            </p>
+          </div>
+          <div class="benefit-card">
+            <div class="benefit-icon">
+              <i class="fas fa-bolt"></i>
+            </div>
+            <h3>Fast Results</h3>
+            <p>
+              See visible improvement in skin texture and tone in just 14 days.
+            </p>
+          </div>
+        </div>
+        <div style="margin-top: 50px">
+          <img
+            src="glow2.jpg"
+            alt="Skin Transformation"
+            class="section-image"
+            style="height: 400px"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Ingredients Section -->
+    <section class="ingredients-section" id="ingredients">
+      <div class="container">
+        <h2 class="section-title">Powerful, Science-Backed Ingredients</h2>
+        <div class="ingredients-container">
+          <div class="ingredients-image">
+            <img
+              src="glow3.webp"
+              alt="Serum Ingredients"
+              class="section-image"
+              style="height: 400px"
+            />
+          </div>
+          <div class="ingredients-list">
+            <div class="ingredient-item">
+              <h3>Hyaluronic Acid</h3>
+              <p>Holds 1000x its weight in water for intense hydration.</p>
+            </div>
+            <div class="ingredient-item">
+              <h3>Vitamin C</h3>
+              <p>Brightens skin and reduces appearance of dark spots.</p>
+            </div>
+            <div class="ingredient-item">
+              <h3>Peptides</h3>
+              <p>Stimulates collagen production for firmer skin.</p>
+            </div>
+            <div class="ingredient-item">
+              <h3>Niacinamide</h3>
+              <p>Improves skin elasticity and evens skin tone.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section" id="testimonials">
+      <div class="container">
+        <h2 class="section-title">Real People, Real Results</h2>
+        <div class="testimonials-grid">
+          <div class="testimonial-card">
+            <div class="testimonial-avatar">
+              <i class="fas fa-user"></i>
+            </div>
+            <h3>Sarah M.</h3>
+            <div class="stars">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+            </div>
+            <p>
+              "I've tried countless serums, but GlowVitality transformed my skin
+              in just 3 weeks. My fine lines have visibly reduced!"
+            </p>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-avatar">
+              <i class="fas fa-user"></i>
+            </div>
+            <h3>Jessica T.</h3>
+            <div class="stars">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+            </div>
+            <p>
+              "After two babies, my skin lost its glow. This serum brought it
+              back better than ever! My husband even noticed."
+            </p>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-avatar">
+              <i class="fas fa-user"></i>
+            </div>
+            <h3>Amanda L.</h3>
+            <div class="stars">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+            </div>
+            <p>
+              "At 52, I was skeptical, but GlowVitality made my skin look 10
+              years younger. I'm getting compliments daily!"
+            </p>
+          </div>
+        </div>
+
+        <!-- Canva Embed Section -->
+        <div style="margin-top: 50px">
+          <div class="canva-embed-container">
+            <iframe
+              loading="lazy"
+              src="https://www.canva.com/design/DAG0oNYw4DY/2Ef9riAJEC22VcVV8Pf2tw/watch?embed"
+              allowfullscreen="allowfullscreen"
+              allow="fullscreen"
+            >
+            </iframe>
+          </div>
+          <a
+            href="https://www.canva.com/design/DAG0oNYw4DY/2Ef9riAJEC22VcVV8Pf2tw/watch?utm_content=DAG0oNYw4DY&amp;utm_campaign=designshare&amp;utm_medium=embeds&amp;utm_source=link"
+            target="_blank"
+            rel="noopener"
+            class="canva-link"
+          >
+            <!-- Beige Grey Black Classy Beauty Products Price List Slideshow Video -->
+          </a>
+          <!-- by Paul Allu -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery-section" id="gallery">
+      <div class="container">
+        <h2 class="section-title">Product Gallery</h2>
+        <div class="gallery-grid">
+          <div class="gallery-item">
+            <img src="glow1.webp" alt="GlowVitality Packaging" />
+          </div>
+          <div class="gallery-item">
+            <img src="glow5.jpeg" alt="GlowVitality Application" />
+          </div>
+          <div class="gallery-item">
+            <img src="glow6.jpeg" alt="GlowVitality Results" />
+          </div>
+          <div class="gallery-item">
+            <img src="glow2.jpg" alt="Skin Transformation" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Special Offer Section -->
+    <section class="offer-section" id="offer">
+      <div class="container">
+        <h2>Limited Time Special Offer</h2>
+        <p>Don't miss this exclusive opportunity to transform your skin</p>
+
+        <div class="discount-badge">60% OFF TODAY ONLY</div>
+
+        <div class="price"><span class="original-price">$99</span> $49</div>
+
+        <p>Plus FREE shipping on all orders today</p>
+
+        <div class="countdown">
+          <div class="countdown-item">
+            <div class="countdown-number" id="hours">12</div>
+            <div class="countdown-label">HOURS</div>
+          </div>
+          <div class="countdown-item">
+            <div class="countdown-number" id="minutes">45</div>
+            <div class="countdown-label">MINUTES</div>
+          </div>
+          <div class="countdown-item">
+            <div class="countdown-number" id="seconds">30</div>
+            <div class="countdown-label">SECONDS</div>
+          </div>
+        </div>
+
+        <button
+          class="cta-button"
+          style="background: white; color: var(--primary)"
+        >
+          GET MY DISCOUNT NOW
+        </button>
+
+        <p style="margin-top: 20px; font-size: 14px">
+          Limited stock available. 237 already claimed today.
+        </p>
+      </div>
+    </section>
+
+    <!-- Guarantee Section -->
+    <section class="guarantee-section">
+      <div class="container">
+        <div class="guarantee-card">
+          <i
+            class="fas fa-shield-alt"
+            style="font-size: 50px; margin-bottom: 20px"
+          ></i>
+          <h2>60-Day Money-Back Guarantee</h2>
+          <p>
+            We're so confident you'll love GlowVitality Serum that we offer a
+            full 60-day money-back guarantee. If you're not completely
+            satisfied, simply return the product for a full refund, no questions
+            asked.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-column">
+            <h3>GlowVitality</h3>
+            <p>
+              Transform your skin with our scientifically advanced serum
+              formula.
+            </p>
+          </div>
+          <div class="footer-column">
+            <h3>Quick Links</h3>
+            <ul>
+              <li><a href="#">Home</a></li>
+              <li><a href="#benefits">Benefits</a></li>
+              <li><a href="#ingredients">Ingredients</a></li>
+              <li><a href="#testimonials">Testimonials</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h3>Support</h3>
+            <ul>
+              <li><a href="#">Contact Us</a></li>
+              <li><a href="#">Shipping Policy</a></li>
+              <li><a href="#">Returns & Refunds</a></li>
+              <li><a href="#">FAQ</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h3>Contact</h3>
+            <ul>
+              <li><i class="fas fa-envelope"></i> support@glowvitality.com</li>
+              <li><i class="fas fa-phone"></i> 1-800-GLOW-NOW</li>
+            </ul>
+          </div>
+        </div>
+        <div class="copyright">
+          &copy; 2023 GlowVitality. All rights reserved.
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Simple countdown timer
+      function updateCountdown() {
+        const hoursElement = document.getElementById("hours");
+        const minutesElement = document.getElementById("minutes");
+        const secondsElement = document.getElementById("seconds");
+
+        let hours = parseInt(hoursElement.textContent);
+        let minutes = parseInt(minutesElement.textContent);
+        let seconds = parseInt(secondsElement.textContent);
+
+        seconds--;
+
+        if (seconds < 0) {
+          seconds = 59;
+          minutes--;
+
+          if (minutes < 0) {
+            minutes = 59;
+            hours--;
+
+            if (hours < 0) {
+              hours = 23;
+              minutes = 59;
+              seconds = 59;
+            }
+          }
+        }
+
+        hoursElement.textContent = hours.toString().padStart(2, "0");
+        minutesElement.textContent = minutes.toString().padStart(2, "0");
+        secondsElement.textContent = seconds.toString().padStart(2, "0");
+      }
+
+      setInterval(updateCountdown, 1000);
+
+      // Add smooth scrolling for navigation links
+      document.querySelectorAll("nav a").forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+
+          const targetId = this.getAttribute("href");
+          const targetElement = document.querySelector(targetId);
+
+          window.scrollTo({
+            top: targetElement.offsetTop - 80,
+            behavior: "smooth",
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
